@@ -25,7 +25,7 @@ StoryworldDT remains a **separate GitHub repo**; Pochuy mene is its own project 
 - **URL:** https://pochuymene.app.velesnexus.com
 - **Flow:** welcome → situation → needs → location & language → circumstances → personalised report (matched services grouped by need, fit notes, safety caveats, clickable contact links).
 - **Stack:** FastAPI (matching engine + API) + React/TS/Vite (UI), one Docker container on Coolify/Domovoy, port 8000.
-- **Data:** `docs/seed-data.yaml` (24 curated verified services, schema v0.3 — bilingual name/eligibility/notes) + `config/pochuy_mene_tree.json` (4 areas / 8 nodes / 3 rules). File-based for the demo; Postgres later.
+- **Data:** `docs/seed-data.yaml` (24 curated verified services, schema v0.3 — bilingual name/eligibility/notes/contact) + `config/pochuy_mene_tree.json` (4 areas / 8 nodes / 3 rules). File-based for the demo; Postgres later.
 - **Design:** warm earth palette (terracotta/ochre/sage/cream), Cyrillic-first humanist type (Lora + PT Sans).
 
 ## Documentation

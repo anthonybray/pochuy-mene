@@ -210,6 +210,7 @@ export default function App() {
     const name = pick(s.name, lang);
     const org = pick(s.org, lang);
     const eligibility = pick(s.eligibility, lang);
+    const contact = pick(s.contact, lang);
     const notes = pick(s.notes, lang);
     return (
       <div className="service" key={s.id}>
@@ -224,9 +225,9 @@ export default function App() {
             <strong>{t(lang, "eligibility")}:</strong> {eligibility}
           </p>
         )}
-        {s.contact && (
+        {contact && (
           <p className="svc-line">
-            <strong>{t(lang, "contact")}:</strong> {linkify(String(s.contact))}
+            <strong>{t(lang, "contact")}:</strong> {linkify(contact)}
           </p>
         )}
         {notes && <p className="svc-notes">{notes}</p>}

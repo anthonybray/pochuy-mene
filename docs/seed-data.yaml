@@ -2,7 +2,7 @@
 # Pochuy mene (Почуй mene) — SEED SERVICES (structured)
 # ----------------------------------------------------------------------------
 # Status: schema v0.3 — v0.2 APPROVED by Anthony 2026-12-20 (design-proposal.md §9);
-# v0.3 (2026-12-20): name/eligibility/notes made bilingual {uk, en} after Anthony's
+# v0.3 (2026-12-20): name/eligibility/notes/contact made bilingual {uk, en} after Anthony's
 # first live test: the report must honour the language the user selected.
 # This is the machine-readable form of docs/seed-services.md. It is the bridge
 # from research into build: the question tree + report engine will consume this.
@@ -20,7 +20,7 @@
 #                        appointment), population (women/children/men/all). Present on
 #                        the work sub-programme entries below; will be populated across
 #                        the rest of the seed during build curation.
-#   NEW v0.3 (2026-12-20): name / eligibility / notes are bilingual {uk, en}
+#   NEW v0.3 (2026-12-20): name / eligibility / notes / contact are bilingual {uk, en}
 #                        mappings (frontend pick()). UK drafted by Hermes 2026-12-20 —
 #                        needs a Ukrainian localiser's review before client demo.
 #
@@ -55,7 +55,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, telegram_bot, whatsapp, online_chat]
-    contact: "short number 527; 0 800 107 527 (verify); @SafeMigrationBot; 527.org.ua"
+    contact:
+      uk: "короткий номер 527; 0 800 107 527; @SafeMigrationBot; 527.org.ua"
+      en: "short number 527; 0 800 107 527; @SafeMigrationBot; 527.org.ua"
     eligibility:
       uk: "відкрито — безкоштовно, конфіденційно"
       en: "open — free, confidential"
@@ -91,7 +93,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk] }
     channels: [phone]
-    contact: "short number 1547; +38 (044) 284-19-43 (verify)"
+    contact:
+      uk: "короткий номер 1547; +38 (044) 284-19-43"
+      en: "short number 1547; +38 (044) 284-19-43"
     eligibility:
       uk: "відкрито"
       en: "open"
@@ -110,7 +114,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, telegram, viber, facebook, instagram, in_person]
-    contact: "0 800 213 103 (+380 44 363 10 41 from abroad); info@legalaid.gov.ua; bureau finder"
+    contact:
+      uk: "0 800 213 103 (+380 44 363 10 41 з-за кордону); info@legalaid.gov.ua; пошук бюро"
+      en: "0 800 213 103 (+380 44 363 10 41 from abroad); info@legalaid.gov.ua; bureau finder"
     eligibility:
       uk: "правова інформація та консультації: усі, хто перебуває під юрисдикцією України; судовий захист: згідно із Законом «Про безкоштовну правову допомогу»"
       en: "legal info/consultations: everyone under Ukraine's jurisdiction; court defence: per Law 'On Free Legal Aid'"
@@ -149,7 +155,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, case_management]
-    contact: "8 Mykhailivska St, Kyiv 01001; (044) 568-50-15; runs hotline 527"
+    contact:
+      uk: "Київ, вулиця Михайлівська, 8, 01001; (044) 568-50-15; оператор гарячої лінії 527"
+      en: "8 Mykhailivska St, Kyiv 01001; (044) 568-50-15; runs hotline 527"
     eligibility:
       uk: "виживші в торгівлі людьми, виживші в експлуатації / насильстві на ґрунті статі, групи ризику, ВПО"
       en: "trafficking survivors, exploitation/GBV survivors, high-risk, IDPs"
@@ -168,7 +176,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, case_management, referrals]
-    contact: "runs hotline 116123 / 0800500335; la-strada.org.ua"
+    contact:
+      uk: "оператори гарячих ліній 116123 / 0800500335; la-strada.org.ua"
+      en: "runs hotline 116123 / 0800500335; la-strada.org.ua"
     eligibility:
       uk: "виживші в торгівлі людьми"
       en: "trafficking survivors"
@@ -187,7 +197,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, report_form]
-    contact: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51; libera.org.ua"
+    contact:
+      uk: "Київ, проспект Королова, 2б; +380 (98) 771 51 51; libera.org.ua"
+      en: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51; libera.org.ua"
     eligibility:
       uk: "виживші всіх форм торгівлі людьми, насильства на ґрунті статі, сексуального насильства в конфліктах; громадськість може повідомляти про підозрювані випадки"
       en: "survivors of all trafficking forms, GBV, CRSV; public can report suspected cases"
@@ -226,7 +238,9 @@ services:
     regions: "12 Ukrainian regions incl. Ivano-Frankivsk, Khmelnytskyi, Chernivtsi"
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, case_management]
-    contact: "Kyiv, Bohdana Khmelnytskoho 48А, 01030; +38 (067) 374-91-90; secretary@caritas.ua"
+    contact:
+      uk: "Київ, вулиця Богдана Хмельницького, 48А, 01030; +38 (067) 374-91-90; secretary@caritas.ua"
+      en: "Kyiv, Bohdana Khmelnytskoho 48А, 01030; +38 (067) 374-91-90; secretary@caritas.ua"
     eligibility:
       uk: "вразливі українці, що повертаються; жертви торгівлі людьми"
       en: "returning vulnerable Ukrainians; trafficking victims"
@@ -246,7 +260,9 @@ services:
     regions: "22 oblasts + Poland office"
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, contact_form]
-    contact: "21/16 Hryhoriia Skovorody St, Kyiv 04070; 0685075090 / 0995075090 / 0935075090"
+    contact:
+      uk: "Київ, вулиця Григорія Сковороди, 21/16, 04070; 0685075090 / 0995075090 / 0935075090"
+      en: "21/16 Hryhoriia Skovorody St, Kyiv 04070; 0685075090 / 0995075090 / 0935075090"
     eligibility:
       uk: "виживші в насильстві на ґрунті статі / домашньому насильстві, ВПО, біженці, особи без громадянства, ветерани"
       en: "survivors of GBV/domestic violence, IDPs, refugees, stateless, veterans"
@@ -352,7 +368,9 @@ services:
     regions: "23 regional centres"
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, in_person, online]
-    contact: "0 800 213 103; legalaid.gov.ua; bureau finder"
+    contact:
+      uk: "0 800 213 103; legalaid.gov.ua; пошук бюро"
+      en: "0 800 213 103; legalaid.gov.ua; bureau finder"
     eligibility:
       uk: "згідно із Законом «Про безкоштовну правову допомогу» (ст. 14)"
       en: "per Law 'On Free Legal Aid' (Art. 14)"
@@ -392,7 +410,9 @@ services:
     regions: "~20 oblasts (see La Strada map)"
     languages: { delivery: [uk], materials: [uk] }
     channels: [phone, in_person]
-    contact: "per-oblast phones in La Strada map"
+    contact:
+      uk: "телефони по областях — у мапі La Strada"
+      en: "per-oblast phones in La Strada map"
     eligibility:
       uk: "відкрито"
       en: "open"
@@ -435,7 +455,9 @@ services:
     cities: [Vinnytsia, Kryvyi Rih, Mykolaiv, Odesa]
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [phone, in_person]
-    contact: "per-hospital phones (see source)"
+    contact:
+      uk: "телефони окремих лікарень"
+      en: "per-hospital phones (see source)"
     eligibility:
       uk: "відкрито"
       en: "open"
@@ -457,7 +479,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [case_management]
-    contact: "via IOM Ukraine / hotline 527"
+    contact:
+      uk: "через IOM Україна / гаряча лінія 527"
+      en: "via IOM Ukraine / hotline 527"
     eligibility:
       uk: "виживші, які прагнуть самозайнятісті або мікробізнесу"
       en: "survivors pursuing self-employment or micro-enterprise"
@@ -478,7 +502,9 @@ services:
     coverage: national
     languages: { delivery: [uk], materials: [uk, en] }
     channels: [case_management]
-    contact: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51"
+    contact:
+      uk: "Київ, проспект Королова, 2б; +380 (98) 771 51 51"
+      en: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51"
     eligibility:
       uk: "виживші на етапі Restore / реабілітації"
       en: "survivors in the Restore/rehabilitation phase"
