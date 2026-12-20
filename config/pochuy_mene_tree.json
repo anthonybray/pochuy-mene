@@ -2,7 +2,7 @@
   "tree_id": "pochuy_mene_v1",
   "title": { "uk": "Почуй мене", "en": "Pochuy mene — Hear Me" },
   "status": "Draft for build — content for Anthony's review",
-  "version": "0.1",
+  "version": "0.2",
   "ui_languages": ["uk", "en"],
   "help_languages": ["uk", "en", "ru"],
 
@@ -16,7 +16,7 @@
   },
 
   "areas": [
-    { "id": "situation", "title": { "uk": "Ваша ситуація", "en": "Your situation" }, "intro": { "uk": "Розкажіть стільки, скільки хочете. Ми не оцінюємо.", "en": "Share as much as you like. We are not judging." } },
+    { "id": "situation", "title": { "uk": "Ваша ситуація", "en": "Your situation" }, "intro": { "uk": "Ми не оцінюємо. Оберіть те, що відгукується — або нічого.", "en": "We are not judging. Choose what fits — or nothing." } },
     { "id": "needs", "title": { "uk": "Яка допомога потрібна", "en": "What help you need" }, "intro": { "uk": "Оберіть усе, що зараз відгукується.", "en": "Choose everything that fits right now." } },
     { "id": "where_language", "title": { "uk": "Де ви та якою мовою", "en": "Where you are, and in what language" }, "intro": { "uk": "Щоб підібрати допомогу nearby та тією мовою, що вам зручна.", "en": "So we can match help near you, in the language that suits you." } },
     { "id": "circumstances", "title": { "uk": "Ваші обставини (необов'язково)", "en": "Your circumstances (optional)" }, "intro": { "uk": "Це допоможе нам врахувати безпеку та деталі.", "en": "This helps us account for safety and details." } }
@@ -24,21 +24,12 @@
 
   "nodes": [
     {
-      "id": "story",
-      "area": "situation",
-      "type": "free_text",
-      "witnessed": true,
-      "optional": true,
-      "question": { "uk": "Розкажіть, що сталося, своїми словами — стільки, скільки хочете.", "en": "Tell me what happened, in your own words — as much or as little as you like." },
-      "help": { "uk": "Це лише для вас. Ми покажемо це вам у результатах — тут нічого не оцінюється і не перевіряється.", "en": "This is just for you. We will show it back to you in your results — nothing here is scored or checked." }
-    },
-    {
       "id": "situation_type",
       "area": "situation",
       "type": "multi_choice",
       "question": { "uk": "Що з цього найближче до вашої ситуації?", "en": "Which of these is closest to your situation?" },
       "help": { "uk": "Оберіть те, що відгукується. Можна кілька. Якщо не знаєте — це нормально.", "en": "Choose what fits. You can pick more than one. If you are not sure, that is okay." },
-      "if_not_sure": { "uk": "Напишіть одне речення про те, що сталося. Це допоможе нам краще підібрати допомогу.", "en": "Write one sentence about what happened. It will help us match you better." },
+      "if_not_sure": { "uk": "Якщо не знаєте — оберіть «Не впевнений(-а)». Ми все одно підберемо допомогу.", "en": "If you are not sure — choose 'Not sure'. We will still match help for you." },
       "options": [
         { "id": "forced_labour", "label": { "uk": "Примусова праця (вас змушували працювати, платили мало або не платили)", "en": "Forced labour (made to work, paid little or not at all)" }, "gives": { "tags": ["forced_labour"] } },
         { "id": "sexual_exploitation", "label": { "uk": "Сексуальна експлуатація", "en": "Sexual exploitation" }, "gives": { "tags": ["sexual_exploitation"] } },
@@ -162,6 +153,6 @@
     "languages": "Rank/filter by `languages.delivery` (and `materials`) matching the preferred help language. Delivery defaults to [uk]; EN/RU delivery is rare and mostly materials.",
     "urgency": "If urgency = now, rank 24/7 and walk-in services first.",
     "tags": "Boost services whose `tags` intersect the situation/circumstance tags (forced_labour, children, no_documents, etc.).",
-    "witnessed_story": "The `story` free-text answer is NOT used for matching. It is reflected back verbatim in the report header (the 'being heard' moment)."
+    "witnessed_story": "Removed from the flow 2026-12-20 (Anthony: most survivors are too frightened to tell their story first). The backend still accepts an optional `story` and reflects it verbatim in the report header."
   }
 }

@@ -6,7 +6,7 @@
 
 ## What it is
 
-Pochuy mene helps a modern-slavery survivor in Ukraine find the help that is actually available to them. They answer a short, guided set of questions — in Ukrainian or English — and receive a personalised list of support that fits their situation. Their story is *witnessed first*: reflected back verbatim before anything is matched, because being heard and believed is the first step to being helped.
+Pochuy mene helps a modern-slavery survivor in Ukraine find the help that is actually available to them. They answer a short, guided set of questions — in Ukrainian or English — and receive a personalised list of support that fits their situation. The tool leads with listening, not interviewing: no "tell me your story" up front, because most survivors are too frightened to narrate themselves first — being heard and believed is still the first step to being helped.
 
 The name carries the emotional core. *Почуй mene* ("hear me") is the plea to be heard and believed — the deepest wound for survivors, who are so often disbelieved or dismissed. A tool that listens first and then answers is a tool that says *I believe you*.
 
@@ -23,9 +23,9 @@ StoryworldDT remains a **separate GitHub repo**; Pochuy mene is its own project 
 ## The live demo
 
 - **URL:** https://pochuymene.app.velesnexus.com
-- **Flow:** welcome → witnessed story → situation → needs → location & language → circumstances → personalised report (matched services grouped by need, fit notes, safety caveats, next steps).
+- **Flow:** welcome → situation → needs → location & language → circumstances → personalised report (matched services grouped by need, fit notes, safety caveats, clickable contact links).
 - **Stack:** FastAPI (matching engine + API) + React/TS/Vite (UI), one Docker container on Coolify/Domovoy, port 8000.
-- **Data:** `docs/seed-data.yaml` (24 curated verified services, schema v0.2) + `config/pochuy_mene_tree.json` (4 areas / 9 nodes / 3 rules). File-based for the demo; Postgres later.
+- **Data:** `docs/seed-data.yaml` (24 curated verified services, schema v0.3 — bilingual name/eligibility/notes) + `config/pochuy_mene_tree.json` (4 areas / 8 nodes / 3 rules). File-based for the demo; Postgres later.
 - **Design:** warm earth palette (terracotta/ochre/sage/cream), Cyrillic-first humanist type (Lora + PT Sans).
 
 ## Documentation

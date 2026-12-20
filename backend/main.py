@@ -172,9 +172,17 @@ def build_report(payload: dict[str, Any]) -> dict[str, Any]:
     matched.sort(key=rank)
 
     # Group by category (in the canonical order), keeping rank order within.
+    # A service matching several categories is listed ONCE, under its first
+    # matching group (otherwise the all-categories report repeats services 2-3x).
     groups: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
     for cat in active_categories:
-        in_cat = [s for s in matched if cat in [str(c).lower() for c in s.get("categories", []) or []]]
+        in_cat = []
+        for s in matched:
+            cats = [str(c).lower() for c in s.get("categories", []) or []]
+            if cat in cats and s.get("id") not in seen_ids:
+                seen_ids.add(str(s.get("id")))
+                in_cat.append(s)
         if in_cat:
             groups.append({"category": cat, "services": in_cat})
 

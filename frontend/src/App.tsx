@@ -10,7 +10,6 @@ export default function App() {
   const [tree, setTree] = useState<any>(null);
   const [regions, setRegions] = useState<any[]>([]);
   const [selections, setSelections] = useState<Record<string, string[]>>({});
-  const [story, setStory] = useState("");
   const [location, setLocation] = useState("");
   const [report, setReport] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -56,7 +55,7 @@ export default function App() {
       const res = await fetch("/api/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: computeAnswers(), story }),
+        body: JSON.stringify({ answers: computeAnswers() }),
       });
       if (!res.ok) throw new Error("report " + res.status);
       const data = await res.json();
@@ -83,7 +82,6 @@ export default function App() {
   function reset() {
     setScreen(0);
     setSelections({});
-    setStory("");
     setLocation("");
     setReport(null);
     window.scrollTo(0, 0);
@@ -97,16 +95,6 @@ export default function App() {
       <div className="node" key={node.id}>
         <h3 className="q">{pick(node.question, lang)}</h3>
         {node.help && <p className="help">{pick(node.help, lang)}</p>}
-
-        {node.type === "free_text" && (
-          <textarea
-            className="story"
-            placeholder={t(lang, "storyPlaceholder")}
-            value={story}
-            onChange={(e) => setStory(e.target.value)}
-            rows={5}
-          />
-        )}
 
         {node.type === "region_picker" && (
           <select className="select" value={location} onChange={(e) => setLocation(e.target.value)}>
@@ -190,29 +178,58 @@ export default function App() {
     );
   }
 
+  // Turn URLs / emails inside a plain-text field into real links (the seed keeps
+  // contact details as one human-readable string).
+  function linkify(text: string): any[] {
+    if (!text) return [];
+    const re = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9.-]+)+\b|\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?:\/[^\s;,)]*)?/g;
+    const out: any[] = [];
+    let last = 0;
+    let m: RegExpExecArray | null;
+    let k = 0;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      const tok = m[0];
+      const isEmail = tok.includes("@");
+      const href = isEmail ? "mailto:" + tok : /^https?:\/\//i.test(tok) ? tok : "https://" + tok;
+      out.push(
+        <a key={k++} className="svc-link" href={href} target="_blank" rel="noopener noreferrer">
+          {tok}
+        </a>
+      );
+      last = m.index + tok.length;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+
   function renderService(s: any) {
     const langs = s.languages || {};
     const delivery = (langs.delivery || []).map((l: string) => (LANG_LABEL[l] && LANG_LABEL[l][lang]) || l).join(", ");
     const covLabel = t(lang, "coverage_" + (s.coverage || "national"));
+    const name = pick(s.name, lang);
+    const org = pick(s.org, lang);
+    const eligibility = pick(s.eligibility, lang);
+    const notes = pick(s.notes, lang);
     return (
       <div className="service" key={s.id}>
-        <div className="svc-name">{s.name}</div>
-        <div className="svc-org">{s.org}</div>
+        <div className="svc-name">{name}</div>
+        <div className="svc-org">{org}</div>
         <div className="svc-fit">
           <span className="fit-chip">{covLabel}</span>
           {delivery && <span className="fit-chip">{t(lang, "deliveredIn")} {delivery}</span>}
         </div>
-        {s.eligibility && (
+        {eligibility && (
           <p className="svc-line">
-            <strong>{t(lang, "eligibility")}:</strong> {s.eligibility}
+            <strong>{t(lang, "eligibility")}:</strong> {eligibility}
           </p>
         )}
         {s.contact && (
           <p className="svc-line">
-            <strong>{t(lang, "contact")}:</strong> {s.contact}
+            <strong>{t(lang, "contact")}:</strong> {linkify(String(s.contact))}
           </p>
         )}
-        {s.notes && <p className="svc-notes">{s.notes}</p>}
+        {notes && <p className="svc-notes">{notes}</p>}
       </div>
     );
   }
@@ -229,7 +246,7 @@ export default function App() {
         )}
         <h2 className="report-title">{t(lang, "helpForYou")}</h2>
         <p className="report-sub">
-          {t(lang, "helpSubtitle")} {report.total_services} {t(lang, "servicesFound")}.
+          {t(lang, "helpSubtitle")} {t(lang, "servicesFoundLine").replace("{n}", String(report.total_services))}
         </p>
 
         {report.total_services === 0 && <p className="noresults">{t(lang, "noResults")}</p>}

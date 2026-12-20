@@ -15,6 +15,7 @@
   "nextSteps": "Next steps",
   "noResults": "No services match this yet. Try broadening your needs.",
   "servicesFound": "services found",
+  "servicesFoundLine": "{n} services found.",
   "cat_housing": "Housing",
   "cat_legal": "Legal status & documents",
   "cat_counselling": "Counselling & emotional support",

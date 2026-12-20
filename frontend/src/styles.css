@@ -490,6 +490,13 @@ body {
   padding-top: 10px;
 }
 
+.svc-link {
+  color: var(--terracotta-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
 .caveats {
   background: var(--paper);
   border: 1px solid var(--line);
