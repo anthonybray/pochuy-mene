@@ -59,10 +59,10 @@ Women + children; violence + trafficking. Psychological + legal aid. Safe shelte
 - **Legal status** — Free Legal Aid (survivor status, compensation, court), IOM (legal + documents), 527 (legal + documents), Libera, A21, Coalition, Caritas. **Well covered.**
 - **Counselling / mental health** — IOM Medical Rehabilitation Centre, Libera, Coalition, Soft Power, UNFPA (psychologists), Caritas (psychosocial), R2P, La Strada, 24h psych hotline. **Well covered.**
 - **Work rights** — IOM (economic empowerment, grants, business training; labour exploitation), Libera (employment support), A21 (independence), Caritas (professional integration), Free Legal Aid (employment/social rights, unpaid work). **Covered.**
-- **Language** — ⚠️ **weakest / least-defined category** (see open questions).
+- **Language** — RESOLVED (Anthony, 2026-12-20): not a standalone category. It is a **cross-cutting attribute** — every service in the seed gets tagged with the language(s) it is offered in (UK/RU/EN), so people can find help in their language. Verify language availability per service during extraction.
 
 ## Open questions / gaps
-1. **"Language" is the fuzzy category.** For survivors *in Ukraine*, most services run in Ukrainian/Russian. Does "language" mean (a) language of service delivery, (b) Ukrainian/language classes, (c) interpretation, or (d) migration support? **Needs Anthony's call** — possibly reframe.
+1. ~~"Language" is the fuzzy category.~~ **RESOLVED 2026-12-20**: Anthony confirmed language is a **cross-cutting attribute** — tag every service by the language(s) it is offered in (UK/RU/EN). Not a standalone category; not language classes/interpretation.
 2. **Geographic coverage varies.** Some are national (527, Free Legal Aid, Coalition); some city-specific (UNFPA 13 cities, Soft Power Odesa/Kyiv, A21). The seed must capture coverage.
 3. **Verification needed.** Snippet-sourced details must be checked against source pages before finalising the seed.
 4. **War context overlap.** Many services blend war-related protection (GBV, displacement) with trafficking. Decide how much of that to include vs. trafficking/modern-slavery-specific.

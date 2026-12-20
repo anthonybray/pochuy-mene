@@ -1,6 +1,6 @@
-# Scope — DRAFT (for Anthony to confirm)
+# Scope — CONFIRMED by Anthony 2026-12-20
 
-> This is the keystone decision. Everything downstream (design, data, build) hangs off it. Refine freely.
+> Confirmed, with one refinement settled same day (see "Language" below). This is the keystone: everything downstream (design, data, build) hangs off it.
 
 ## One-line
 
@@ -15,8 +15,9 @@ Pochuy mene proves that a modern-slavery survivor in Ukraine can answer a short,
 ## In scope for the demo
 
 - A guided question tree (adapted from StoryworldDT's tree/report engine).
-- A curated seed of verified support services for Ukraine — housing, legal status, counselling/mental health, language, work rights.
-- Bilingual Ukrainian/English.
+- A curated seed of verified support services for Ukraine across **four categories**: housing, legal status, counselling/mental health, work rights.
+- **Language is a cross-cutting attribute, not a fifth category** (Anthony's decision, 2026-12-20): every service is tagged with the language(s) it is offered in — Ukrainian / Russian / English — so people can find help in their language.
+- Bilingual Ukrainian/English tool.
 - A personalised output (report/list).
 
 ## Out of scope for the demo (later)
@@ -28,5 +29,5 @@ Pochuy mene proves that a modern-slavery survivor in Ukraine can answer a short,
 
 ## Open decisions to settle before build
 
-- i18n approach: parallel per-locale content vs a translation layer.
-- The final list of support-service categories for the seed data.
+- i18n approach for the tool's own UI: parallel per-locale content vs a translation layer.
+- ~~The final list of support-service categories~~ — settled: four service categories + language as a cross-cutting attribute.
