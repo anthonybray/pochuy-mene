@@ -1,6 +1,8 @@
 # Support Landscape — first-pass research (DRAFT)
 
 > Status: first-pass web scan, 2026-12-20. Details (phones, addresses, eligibility, languages, current status) come from search snippets and **need verification against source pages** before they become the curated seed. This maps *who provides what* for modern-slavery / trafficking survivors in Ukraine.
+>
+> **Update 2026-12-20:** first verified extraction is done — see **`docs/seed-services.md`** (IOM via Wayback snapshot 2024-10-22; Free Legal Aid, UNFPA Survivor Relief Centres, La Strada services list fetched live). Remaining page-checks are listed in that doc's "Gaps / next steps".
 
 ## Major organisations
 
@@ -68,6 +70,6 @@ Women + children; violence + trafficking. Psychological + legal aid. Safe shelte
 4. **War context overlap.** Many services blend war-related protection (GBV, displacement) with trafficking. Decide how much of that to include vs. trafficking/modern-slavery-specific.
 
 ## Proposed next steps
-1. Anthony clarifies the "language" category.
-2. Deeper extraction/verification of the top ~10–15 orgs (source pages) → verified seed services.
+1. ~~Anthony clarifies the "language" category.~~ **DONE 2026-12-20** — cross-cutting attribute (UK/RU/EN tags on every service).
+2. ~~Deeper extraction/verification of the top ~10–15 orgs (source pages) → verified seed services.~~ **FIRST CUT DONE** — see `docs/seed-services.md`; remaining page-checks (Libera, A21, Caritas, Coalition, Soft Power, R2P) + per-service delivery languages still open.
 3. Structure the seed as data: service, category, coverage, languages, contact, eligibility.
