@@ -10,6 +10,13 @@ RUN npm run build
 FROM python:3.12-slim
 WORKDIR /app
 
+# curl: Coolify runs in-container health checks (docker exec ... curl) for
+# Dockerfile deployments — without curl/wget in the image the health check
+# fails and the deployment rolls back (hit this 2026-12-20).
+RUN apt-get update -qq \
+    && apt-get install -y -qq --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN pip install --no-cache-dir fastapi uvicorn pyyaml
 
 # App code + data. BASE in backend/main.py resolves to /app, so the tree config
