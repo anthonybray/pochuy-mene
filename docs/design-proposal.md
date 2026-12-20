@@ -1,6 +1,6 @@
 # Pochuy mene (Почуй mene) — Design Proposal (DRAFT for review)
 
-> Status: DRAFT v0.1 — 2026-12-20. This is the design-phase proposal. It sets direction and flags the decisions that need Anthony's sign-off before build. Nothing here is built yet.
+> Status: **SIGNED OFF — decisions approved 2026-12-20 (see §9).** This is the design-phase proposal; direction is agreed, build has not started.
 > Reference: StoryworldDT is a **read-only pattern reference** (separate project/client — never contaminate). We lift its *patterns*, not its code.
 
 ---
@@ -124,13 +124,13 @@ Lift StoryworldDT's **patterns** (separate codebase — no imports/submodule):
 
 ---
 
-## 9. Open decisions for Anthony
+## 9. Decisions — APPROVED by Anthony (2026-12-20)
 
-1. **Schema (§5):** approve the proposed additions (tags / availability / population), or adjust?
-2. **Thin work category (§5):** option (b) surface sub-programmes now (recommended), or (a) a sourcing pass?
-3. **i18n (§6):** approve the hybrid (translation layer for UI + curated per-locale service content)?
-4. **Witnessed story (§3):** confirm the intake story is *witnessed-only* for the demo (no NLP routing)?
-5. **Data store (§8):** file-based YAML for the demo (recommended), or Postgres now?
+1. **Schema (§5):** ✅ **APPROVED** — add the matching fields (tags / availability / population) on top of seed-data.yaml. → schema bumped to v0.2.
+2. **Thin work category (§5):** ✅ **Option (b)** — surface existing sub-programmes (IOM economic empowerment, Libera employment support, Caritas Livelihood/Cash-for-Job) as tagged `work` services now; sourcing pass (a) later if needed. → added as entries in seed-data.yaml.
+3. **i18n (§6):** ✅ **Hybrid approved** — translation layer for the tool UI + curated per-locale fields for service content.
+4. **Witnessed story (§3):** ✅ **Witnessed-only for the demo** — the intake story is reflected back, not parsed/routed. LLM routing is a later option.
+5. **Data store (§8):** ✅ **File-based YAML for the demo** — seed-data.yaml is the source of truth; Postgres is a later option.
 
 ---
 

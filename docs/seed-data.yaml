@@ -1,11 +1,11 @@
 # ============================================================================
 # Pochuy mene (Почуй mene) — SEED SERVICES (structured)
 # ----------------------------------------------------------------------------
-# Status: DRAFT schema v0.1 for Anthony's review — 2026-12-20.
+# Status: schema v0.2 — APPROVED by Anthony 2026-12-20 (design-proposal.md §9).
 # This is the machine-readable form of docs/seed-services.md. It is the bridge
 # from research into build: the question tree + report engine will consume this.
 #
-# SCHEMA NOTES (these are design decisions — confirm before build):
+# SCHEMA NOTES (v0.2 — approved additions marked NEW):
 #   categories: the four demo categories = housing | legal | counselling | work
 #   coverage:   national | regional (list oblasts) | city (list cities)
 #   languages:
@@ -14,6 +14,10 @@
 #     materials: site/brochure languages, verified per org.
 #   verification: page | snapshot | snippet  (see docs/seed-services.md)
 #   eligibility: who can use it — many are open; flag where restricted.
+#   NEW v0.2 (approved): tags (finer matching axes), availability (24_7 / walk_in /
+#                        appointment), population (women/children/men/all). Present on
+#                        the work sub-programme entries below; will be populated across
+#                        the rest of the seed during build curation.
 #
 # Language attribute is CROSS-CUTTING (Anthony, 2026-12-20): every service is
 # tagged; it is not a fifth category.
@@ -26,7 +30,7 @@
 
 meta:
   project: pochuy-mene
-  schema_version: "0.1"
+  schema_version: "0.2"
   generated: "2026-12-20"
   categories: [housing, legal, counselling, work]
   language_default_delivery: [uk]
@@ -320,6 +324,57 @@ services:
     eligibility: "open"
     verification: page
     source: "la-strada.org.ua services list (2026-12-20)"
+
+  # --------------------------------------------------------------------------
+  # WORK & ECONOMIC REINTEGRATION (sub-programmes surfaced as services — option b, approved)
+  # Work-rights sub-programmes of larger orgs, made discoverable as distinct `work`
+  # services so the tree can route work/income needs concretely (not just to the parent org).
+  # --------------------------------------------------------------------------
+  - id: iom-economic-empowerment
+    name: "IOM Economic Empowerment — grants, business training & mentorship"
+    org: "IOM Ukraine"
+    categories: [work]
+    tags: [vocational_training, self_employment, micro_enterprise, grants]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [case_management]
+    contact: "via IOM Ukraine / hotline 527"
+    eligibility: "survivors pursuing self-employment or micro-enterprise"
+    population: all
+    verification: snippet
+    source: "research-support-landscape.md (IOM Economic Empowerment); IOM protection page (Wayback 2024-10-22) notes vocational training + income-generating support"
+    notes: "Grants + business training/mentorship for self-employment & micro-enterprise. Snippet-level branding — confirm current programme details before the seed is final."
+
+  - id: libera-employment-support
+    name: "Libera employment support (Restore pillar)"
+    org: "NGO Libera"
+    categories: [work]
+    tags: [employment, rehabilitation]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [case_management]
+    contact: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51"
+    eligibility: "survivors in the Restore/rehabilitation phase"
+    population: all
+    verification: page
+    source: "libera.org.ua/en (2026-12-20) — Restore pillar lists Employment support"
+    notes: "Part of Libera's Restore (rehabilitation) pillar, alongside legal + psych/medical/social support."
+
+  - id: caritas-livelihood
+    name: "Caritas Livelihood — Cash-for-Job/Work, training, mentoring, grants"
+    org: "Caritas Ukraine network"
+    categories: [work]
+    tags: [cash_for_job, cash_for_work, training, mentoring, grants, employment]
+    coverage: regional
+    regions: "Caritas regional network (13 areas of assistance)"
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [case_management]
+    contact: "+38 (067) 374-91-90; secretary@caritas.ua"
+    eligibility: "vulnerable population categories seeking income/self-sufficiency"
+    population: all
+    verification: page
+    source: "programs.caritas.ua (2026-12-20) — Livelihood programme"
+    notes: "Comprehensive income/self-sufficiency support: training, mentoring, grants, targeted employment (Cash for Job & Cash for Work)."
 
 # ----------------------------------------------------------------------------
 # COALITION REGIONAL REFERRAL NETWORK (compact)
