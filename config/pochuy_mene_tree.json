@@ -1,0 +1,167 @@
+{
+  "tree_id": "pochuy_mene_v1",
+  "title": { "uk": "Почуй мене", "en": "Pochuy mene — Hear Me" },
+  "status": "Draft for build — content for Anthony's review",
+  "version": "0.1",
+  "ui_languages": ["uk", "en"],
+  "help_languages": ["uk", "en", "ru"],
+
+  "intro": {
+    "uk": "Почуй мене — це безкоштовний інструмент, який допомагає знайти підтримку в Україні: житло, правовий статус, психологічну підтримку та роботу. Ви відповідєте на кілька запитань — і отримуєте список допомоги, яка підходить саме вам. Це конфіденційно. «Не впевнений(-а)» — завжди правильна відповідь. Ми вам віримо.",
+    "en": "Pochuy mene (Hear Me) is a free tool that helps you find support in Ukraine: housing, legal status, counselling and work. You answer a few questions and get a list of help that fits you. It is confidential. 'Not sure' is always a valid answer. We believe you."
+  },
+  "disclaimer": {
+    "uk": "Це інструмент, щоб вас почули та знайшли відповідну допомогу — а не заміна юристу чи психологу. Усе, що ви розповідаєте, лишається між вами та цим інструментом.",
+    "en": "This is a tool to be heard and find relevant help — not a substitute for a lawyer or a therapist. Everything you share stays between you and this tool."
+  },
+
+  "areas": [
+    { "id": "situation", "title": { "uk": "Ваша ситуація", "en": "Your situation" }, "intro": { "uk": "Розкажіть стільки, скільки хочете. Ми не оцінюємо.", "en": "Share as much as you like. We are not judging." } },
+    { "id": "needs", "title": { "uk": "Яка допомога потрібна", "en": "What help you need" }, "intro": { "uk": "Оберіть усе, що зараз відгукується.", "en": "Choose everything that fits right now." } },
+    { "id": "where_language", "title": { "uk": "Де ви та якою мовою", "en": "Where you are, and in what language" }, "intro": { "uk": "Щоб підібрати допомогу nearby та тією мовою, що вам зручна.", "en": "So we can match help near you, in the language that suits you." } },
+    { "id": "circumstances", "title": { "uk": "Ваші обставини (необов'язково)", "en": "Your circumstances (optional)" }, "intro": { "uk": "Це допоможе нам врахувати безпеку та деталі.", "en": "This helps us account for safety and details." } }
+  ],
+
+  "nodes": [
+    {
+      "id": "story",
+      "area": "situation",
+      "type": "free_text",
+      "witnessed": true,
+      "optional": true,
+      "question": { "uk": "Розкажіть, що сталося, своїми словами — стільки, скільки хочете.", "en": "Tell me what happened, in your own words — as much or as little as you like." },
+      "help": { "uk": "Це лише для вас. Ми покажемо це вам у результатах — тут нічого не оцінюється і не перевіряється.", "en": "This is just for you. We will show it back to you in your results — nothing here is scored or checked." }
+    },
+    {
+      "id": "situation_type",
+      "area": "situation",
+      "type": "multi_choice",
+      "question": { "uk": "Що з цього найближче до вашої ситуації?", "en": "Which of these is closest to your situation?" },
+      "help": { "uk": "Оберіть те, що відгукується. Можна кілька. Якщо не знаєте — це нормально.", "en": "Choose what fits. You can pick more than one. If you are not sure, that is okay." },
+      "if_not_sure": { "uk": "Напишіть одне речення про те, що сталося. Це допоможе нам краще підібрати допомогу.", "en": "Write one sentence about what happened. It will help us match you better." },
+      "options": [
+        { "id": "forced_labour", "label": { "uk": "Примусова праця (вас змушували працювати, платили мало або не платили)", "en": "Forced labour (made to work, paid little or not at all)" }, "gives": { "tags": ["forced_labour"] } },
+        { "id": "sexual_exploitation", "label": { "uk": "Сексуальна експлуатація", "en": "Sexual exploitation" }, "gives": { "tags": ["sexual_exploitation"] } },
+        { "id": "recruitment_fees", "label": { "uk": "Обман або плата за влаштування на роботу (вас заманили обіцянками або взали гроші)", "en": "Deception or recruitment fees (lured with promises, or charged money)" }, "gives": { "tags": ["recruitment_fees"] } },
+        { "id": "domestic_violence", "label": { "uk": "Домашнє насильство та міграція (безпека змусила вас переїхати)", "en": "Domestic violence and migration (safety made you move)" }, "gives": { "tags": ["domestic_violence"] } },
+        { "id": "control_isolation", "label": { "uk": "Контроль та ізоляція (хтось контролював ваші гроші, пересування чи те, з ким ви бачитесь)", "en": "Control and isolation (someone controlled your money, movements or who you saw)" }, "gives": { "tags": ["control_isolation"] } },
+        { "id": "not_sure", "label": { "uk": "Не впевнений(-а)", "en": "Not sure" }, "gives": {} },
+        { "id": "prefer_not_say", "label": { "uk": "Не хочу казати", "en": "Prefer not to say" }, "gives": {} }
+      ]
+    },
+    {
+      "id": "needs",
+      "area": "needs",
+      "type": "multi_choice",
+      "question": { "uk": "Яка підтримка була б вам потрібна саме зараз?", "en": "Which kinds of support would help you right now?" },
+      "help": { "uk": "Оберіть усе, що відгукується. Ми покажемо допомогу під кожною обраною потребою.", "en": "Choose everything that fits. We will show help under each need you pick." },
+      "if_not_sure": { "uk": "Якщо не знаєте, оберіть «Поки що не впевнений(-а)» — ми покажемо найширший вибір.", "en": "If you are not sure, choose 'Not sure yet' and we will show the widest range." },
+      "options": [
+        { "id": "housing", "label": { "uk": "Безпечне місце, де жити", "en": "A safe place to stay" }, "gives": { "categories": ["housing"] } },
+        { "id": "legal", "label": { "uk": "Правовий статус і документи", "en": "Legal status & documents" }, "gives": { "categories": ["legal"] } },
+        { "id": "counselling", "label": { "uk": "Хтось, з ким поговорити / емоційна підтримка", "en": "Someone to talk to / emotional support" }, "gives": { "categories": ["counselling"] } },
+        { "id": "work", "label": { "uk": "Робота та дохід", "en": "Work & income" }, "gives": { "categories": ["work"] } },
+        { "id": "not_sure", "label": { "uk": "Поки що не впевнений(-а)", "en": "Not sure yet" }, "gives": {} }
+      ]
+    },
+    {
+      "id": "location",
+      "area": "where_language",
+      "type": "region_picker",
+      "question": { "uk": "Де ви зараз?", "en": "Where are you now?" },
+      "help": { "uk": "Це допомагає знайти допомогу поруч із вами. Ми не зберігаємо вашу точну адресу.", "en": "This helps us find help near you. We do not store your exact address." },
+      "note": "Region list is separate reference data (oblasts + cities); matching uses the selected region against each service's coverage. Not enumerated here."
+    },
+    {
+      "id": "help_language",
+      "area": "where_language",
+      "type": "single_choice",
+      "question": { "uk": "Якою мовою вам зручніше отримувати допомогу?", "en": "Which language would you prefer help in?" },
+      "help": { "uk": "Ми підберемо сервіси, які працюють цією мовою.", "en": "We will match services that work in this language." },
+      "options": [
+        { "id": "uk", "label": { "uk": "Українська", "en": "Ukrainian" }, "gives": { "help_language": "uk" } },
+        { "id": "en", "label": { "uk": "Англійська", "en": "English" }, "gives": { "help_language": "en" } },
+        { "id": "ru", "label": { "uk": "Російська", "en": "Russian" }, "gives": { "help_language": "ru" } }
+      ]
+    },
+    {
+      "id": "urgency",
+      "area": "where_language",
+      "type": "single_choice",
+      "question": { "uk": "Чи потрібна вам допомога терміново?", "en": "Do you need help right away?" },
+      "help": { "uk": "Це допомагає спершу показати те, що можна отримати просто зараз.", "en": "This helps us show first what you can get right now." },
+      "options": [
+        { "id": "now", "label": { "uk": "Так — зараз", "en": "Yes — now" }, "gives": { "urgency": "now" } },
+        { "id": "soon", "label": { "uk": "Протягом кількох днів", "en": "Within a few days" }, "gives": { "urgency": "soon" } },
+        { "id": "planning", "label": { "uk": "Я планую наперед", "en": "I am planning ahead" }, "gives": { "urgency": "planning" } }
+      ]
+    },
+    {
+      "id": "children",
+      "area": "circumstances",
+      "type": "single_choice",
+      "optional": true,
+      "question": { "uk": "Чи є з вами діти або ті, про кого ви дбаєте?", "en": "Do you have children or dependents with you?" },
+      "options": [
+        { "id": "yes", "label": { "uk": "Так", "en": "Yes" }, "gives": { "flags": ["children"] } },
+        { "id": "no", "label": { "uk": "Ні", "en": "No" }, "gives": {} }
+      ]
+    },
+    {
+      "id": "documents",
+      "area": "circumstances",
+      "type": "single_choice",
+      "optional": true,
+      "question": { "uk": "Чи є у вас документи (паспорт, інші)?", "en": "Do you have your documents (passport, others)?" },
+      "options": [
+        { "id": "yes", "label": { "uk": "Так", "en": "Yes" }, "gives": { "flags": ["has_documents"] } },
+        { "id": "some", "label": { "uk": "Частина", "en": "Some of them" }, "gives": { "flags": ["some_documents"] } },
+        { "id": "no", "label": { "uk": "Ні", "en": "No" }, "gives": { "flags": ["no_documents"] } },
+        { "id": "not_sure", "label": { "uk": "Не впевнений(-а)", "en": "Not sure" }, "gives": {} }
+      ]
+    },
+    {
+      "id": "safety",
+      "area": "circumstances",
+      "type": "single_choice",
+      "optional": true,
+      "question": { "uk": "Чи є хтось, кому ви не хотіли б розповідати — наприклад, той, хто вас експлуатував?", "en": "Is there someone you would rather not tell — for example, the person who exploited you?" },
+      "help": { "uk": "Деякі сервіси можуть зберегти вашу таємницю. Ви завжди можете вирішити, розповідати чи ні.", "en": "Some services can keep it confidential. You can always decide whether to tell." },
+      "options": [
+        { "id": "yes", "label": { "uk": "Так", "en": "Yes" }, "gives": { "safety": true } },
+        { "id": "no", "label": { "uk": "Ні", "en": "No" }, "gives": { "safety": false } }
+      ]
+    }
+  ],
+
+  "rules": [
+    {
+      "id": "safety_confidential",
+      "when": { "safety": [true] },
+      "watch_out": { "uk": "Якщо розповідати цій людині може вас видати — не обов'язково це робити. Багато сервісів можуть працювати конфіденційно.", "en": "If telling this person could put you at risk, you do not have to tell them. Many services can work confidentially." },
+      "next_step": { "uk": "Скажіть людині, з якою говорите, що безпека — це пріоритет.", "en": "Tell the person you are speaking to that safety is the priority." }
+    },
+    {
+      "id": "no_documents_legal",
+      "when": { "flags": ["no_documents"], "categories": ["legal"] },
+      "watch_out": { "uk": "Відсутність документів не перешкоджає безкоштовній правовій допомозі.", "en": "Missing documents do not stop you from getting free legal aid." },
+      "next_step": { "uk": "Почніть з того, що маєте — юрист допоможе з рештою.", "en": "Start with what you have — a lawyer will help with the rest." }
+    },
+    {
+      "id": "urgent_housing",
+      "when": { "urgency": ["now"], "categories": ["housing"] },
+      "watch_out": { "uk": "Якщо ви поблизу лінії фронту, три мобільні центри Survivor Relief можуть вас досягнути.", "en": "If you are near the front line, the three mobile Survivor Relief Centres can reach you." },
+      "next_step": { "uk": "Спершу шукайте мобільні центри та цілодобові гарячі лінії.", "en": "Look for mobile centres and 24/7 hotlines first." }
+    }
+  ],
+
+  "matching": {
+    "note": "How the report engine turns answers into a service list. Options' `gives` are merged into one answer object; rules' `when` tests against it.",
+    "categories": "Filter services whose `categories` intersect the needs selected. 'Not sure yet' (empty categories) -> show all categories, widest range.",
+    "coverage": "National services always match. Regional/city services must include the selected location, else excluded.",
+    "languages": "Rank/filter by `languages.delivery` (and `materials`) matching the preferred help language. Delivery defaults to [uk]; EN/RU delivery is rare and mostly materials.",
+    "urgency": "If urgency = now, rank 24/7 and walk-in services first.",
+    "tags": "Boost services whose `tags` intersect the situation/circumstance tags (forced_labour, children, no_documents, etc.).",
+    "witnessed_story": "The `story` free-text answer is NOT used for matching. It is reflected back verbatim in the report header (the 'being heard' moment)."
+  }
+}
