@@ -13,7 +13,7 @@ Every service gets tags for the language(s) it is **delivered in** (UK/RU/EN) pl
 - **Delivery language** (what language staff actually use with a survivor) is *not stated on most pages*. Documented default: **Ukrainian**, with **Russian common in city services** and **English rare** (usually materials/international partners only).
 - **Explicit exception:** Soft Power lists **"translation services" (перекладацькі послуги)** as a help type — i.e. it actively bridges languages.
 
-**Honest caveat:** per-service *delivery* language is the one thing the pages don't give us. It needs a focused pass over org FAQ/"how to get help" pages, or a short enquiry to each org. Until then, tag delivery as **UA (default)** and materials language as verified.
+**Delivery-language pass — RESULT (2026-12-20):** fetched the likely pages (Free Legal Aid "how to get", R2P survivors-of-violence, 527 hotline, Caritas Safe Migration) and scanned all extracts. **No org states its delivery language on the page** — only site-language toggles (UA/EN) and contact *channels*. Confirmed channels: phone, Telegram, Viber, WhatsApp, Facebook/Instagram, online chat, chatbots. So delivery is tagged **UA (default)** everywhere; **Soft Power is the one org that explicitly offers translation services**. EN delivery would need a direct enquiry to each org.
 
 ## 1. National hotlines
 
@@ -93,7 +93,7 @@ Every service gets tags for the language(s) it is **delivered in** (UK/RU/EN) pl
 ## Gaps / next steps
 
 1. ~~Page-check the SNIPPET-level orgs~~ **DONE 2026-12-20** — Libera, A21, Caritas, Coalition, Soft Power, R2P all now PAGE/SNAPSHOT-verified (see §2).
-2. **Per-service DELIVERY languages (UK/RU/EN)** — still the main open curation task. Materials/site language is verified; delivery language is not stated on most pages. Needs a focused pass over org FAQ/"how to get help" pages, or a short enquiry to each org.
+2. ~~Per-service DELIVERY languages~~ **PASS DONE 2026-12-20** — pages don't state delivery language; tagged UA (default). Only Soft Power explicitly offers translation. EN delivery (if needed) = direct org enquiry, not a page lookup.
 3. **A21 Ukraine status** — the global page's where-we-work table omits Ukraine; verify whether A21's Ukraine programme is current before seeding it.
 4. IOM live page is Akamai-blocked from our network; R2P is Cloudflare-blocked — both recovered via Wayback (IOM 2024-10-22, R2P 2026-09-28). Recheck live from the iMac browser if current data is needed.
 5. UNFPA "13 cities" vs 12 named — verify.

@@ -1,0 +1,356 @@
+# ============================================================================
+# Pochuy mene (Почуй mene) — SEED SERVICES (structured)
+# ----------------------------------------------------------------------------
+# Status: DRAFT schema v0.1 for Anthony's review — 2026-12-20.
+# This is the machine-readable form of docs/seed-services.md. It is the bridge
+# from research into build: the question tree + report engine will consume this.
+#
+# SCHEMA NOTES (these are design decisions — confirm before build):
+#   categories: the four demo categories = housing | legal | counselling | work
+#   coverage:   national | regional (list oblasts) | city (list cities)
+#   languages:
+#     delivery: what staff actually use with a survivor. NOT stated on most
+#               source pages -> default [uk]. ru common in cities (unverified).
+#     materials: site/brochure languages, verified per org.
+#   verification: page | snapshot | snippet  (see docs/seed-services.md)
+#   eligibility: who can use it — many are open; flag where restricted.
+#
+# Language attribute is CROSS-CUTTING (Anthony, 2026-12-20): every service is
+# tagged; it is not a fifth category.
+#
+# Open caveats carried from the research doc:
+#   - A21: global model verified, but its where-we-work table omits Ukraine.
+#   - UNFPA: page says "13 cities", names 12.
+#   - La Strada regional map dated 13.02.2023 (phones may have drifted).
+# ============================================================================
+
+meta:
+  project: pochuy-mene
+  schema_version: "0.1"
+  generated: "2026-12-20"
+  categories: [housing, legal, counselling, work]
+  language_default_delivery: [uk]
+  source_doc: docs/seed-services.md
+
+services:
+
+  # --------------------------------------------------------------------------
+  # NATIONAL HOTLINES
+  # --------------------------------------------------------------------------
+  - id: hotline-527
+    name: "Hotline 527 — national counter-trafficking & migrant advice"
+    org: "IOM Ukraine + partner NGOs"
+    categories: [legal, counselling, housing, work]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, telegram_bot, whatsapp, online_chat]
+    contact: "short number 527; 0 800 107 527 (verify); @SafeMigrationBot; 527.org.ua"
+    eligibility: "open — free, confidential"
+    hours: "daily 07:00–22:00 (verify)"
+    verification: snapshot
+    source: "ukraine.iom.int/protection (Wayback 2024-10-22); 527.org.ua (live 2026-12-20)"
+    notes: "Legal aid, document restoration, essentials, equipment. 163k+ consultations / 37k+ calls in 9 months of 2023."
+
+  - id: hotline-la-strada
+    name: "La Strada national hotline — trafficking, domestic violence, gender discrimination"
+    org: "La Strada Ukraine"
+    categories: [legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, telegram, messenger]
+    contact: "0800500335 / 116123; hotline@la-strada.org.ua; Telegram NHL116123"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  - id: hotline-1547
+    name: "Hotline 1547 — trafficking, domestic violence, GBV, violence against children"
+    org: "unconfirmed (Forpost?)"
+    categories: [legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone]
+    contact: "short number 1547; +38 (044) 284-19-43 (verify)"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+    notes: "Operator link to Forpost (0968397617) unconfirmed."
+
+  - id: legalaid-contact-centre
+    name: "Free Legal Aid contact centre"
+    org: "State Free Legal Aid system"
+    categories: [legal]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, telegram, viber, facebook, instagram, in_person]
+    contact: "0 800 213 103 (+380 44 363 10 41 from abroad); info@legalaid.gov.ua; bureau finder"
+    eligibility: "legal info/consultations: everyone under Ukraine's jurisdiction; court defence: per Law 'On Free Legal Aid'"
+    hours: "phone Mon–Fri 08:00–18:00; written Mon–Fri 09:00–17:00 (Kyiv time)"
+    verification: page
+    source: "legalaid.gov.ua (2026-12-20)"
+    notes: "Any bureau regardless of registered address. Safety-first: don't inform a suspected exploiter if risky."
+
+  - id: hotline-psych-24h
+    name: "24-hour psychological help hotline"
+    org: "unconfirmed"
+    categories: [counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone]
+    contact: "0800501212"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  # --------------------------------------------------------------------------
+  # NATIONAL ORGANISATIONS (case management)
+  # --------------------------------------------------------------------------
+  - id: iom-ukraine
+    name: "IOM Ukraine — protection & case management"
+    org: "IOM Ukraine (UN Migration)"
+    categories: [housing, legal, counselling, work]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, case_management]
+    contact: "8 Mykhailivska St, Kyiv 01001; (044) 568-50-15; runs hotline 527"
+    eligibility: "trafficking survivors, exploitation/GBV survivors, high-risk, IDPs"
+    verification: snapshot
+    source: "ukraine.iom.int/protection (Wayback 2024-10-22)"
+    notes: "20,000+ survivors since 2000. Medical & psychosocial, transport, shelter, legal, in-kind/cash, vocational training, income support. Network of 30+ protection actors in all oblasts."
+
+  - id: la-strada-ukraine
+    name: "La Strada Ukraine — trafficking support"
+    org: "La Strada Ukraine (Int. Women's Rights Center)"
+    categories: [housing, legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, case_management, referrals]
+    contact: "runs hotline 116123 / 0800500335; la-strada.org.ua"
+    eligibility: "trafficking survivors"
+    verification: page
+    source: "la-strada.org.ua (2026-12-20)"
+    notes: "Since 1997, first org in Ukraine on trafficking. Medical/psych/legal, short-term shelter, referrals, locating missing Ukrainians abroad."
+
+  - id: libera
+    name: "Libera — modern slavery & trafficking"
+    org: "NGO Libera"
+    categories: [legal, counselling, work]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, report_form]
+    contact: "Kyiv, Korolova Avenue 2b; +380 (98) 771 51 51; libera.org.ua"
+    eligibility: "survivors of all trafficking forms, GBV, CRSV; public can report suspected cases"
+    verification: page
+    source: "libera.org.ua/en (2026-12-20)"
+    notes: "Motto: 'help survivors be heard'. Pillars Reach/Recover/Restore; Restore includes legal + employment support."
+
+  - id: a21-ukraine
+    name: "A21 Ukraine — aftercare, housing, relocation"
+    org: "A21"
+    categories: [housing, legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [en] }
+    channels: [case_management]
+    contact: "info.uk@A21.org; a21.org/ukraine"
+    eligibility: "trafficking survivors"
+    verification: page
+    source: "a21.org 'Our Solution' (2026-12-20)"
+    notes: "⚠ VERIFY: fetched page is the GLOBAL model and its where-we-work table omits Ukraine. Restore = Freedom Centers (day), A21 Home (emergency shelter), long-term Accommodation, Survivor Relocation Service."
+
+  - id: caritas-ukraine
+    name: "Caritas Ukraine — Safe Migration & Counter Trafficking (+ related programmes)"
+    org: "Caritas Ukraine network"
+    categories: [housing, legal, counselling, work]
+    coverage: regional
+    regions: "12 Ukrainian regions incl. Ivano-Frankivsk, Khmelnytskyi, Chernivtsi"
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, case_management]
+    contact: "Kyiv, Bohdana Khmelnytskoho 48А, 01030; +38 (067) 374-91-90; secretary@caritas.ua"
+    eligibility: "returning vulnerable Ukrainians; trafficking victims"
+    verification: page
+    source: "programs.caritas.ua Safe Migration page (2026-12-20)"
+    notes: "Also: Social Protection & Human Rights, Mental health/Psychosocial, Shelter, Livelihood (Cash-for-Job/Work)."
+
+  - id: r2p
+    name: "Right to Protection (R2P) — survivors of violence & displacement"
+    org: "R2P Charitable Foundation"
+    categories: [housing, legal, counselling]
+    coverage: national
+    regions: "22 oblasts + Poland office"
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, contact_form]
+    contact: "21/16 Hryhoriia Skovorody St, Kyiv 04070; 0685075090 / 0995075090 / 0935075090"
+    eligibility: "survivors of GBV/domestic violence, IDPs, refugees, stateless, veterans"
+    verification: snapshot
+    source: "r2p.org.ua/en (Wayback 2026-09-28)"
+    notes: "Scope note: broad war/displacement org, NOT trafficking-specific. Legal, psychosocial, social services; Shelter Aid programme; confidentiality guaranteed."
+
+  - id: soft-power
+    name: "Soft Power (М'яка сила) — violence, trafficking, women & children"
+    org: "NGO Soft Power"
+    categories: [housing, legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en], translation_services: true }
+    channels: [phone, email, form]
+    contact: "+380 95 907 5983; softpower.ua@gmail.com; softpowerua.uno"
+    eligibility: "women, children, vulnerable groups affected by violence/trafficking"
+    verification: page
+    source: "softpowerua.uno (2026-12-20)"
+    notes: "Psych + legal support, shelter/crisis room, translation services (the only org explicitly bridging languages). Odesa/Kyiv shelter locations unconfirmed on page."
+
+  - id: save-children-ukraine
+    name: "Save the Children Ukraine — trauma therapy + legal consulting"
+    org: "Save the Children Ukraine"
+    categories: [counselling, legal]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, email]
+    contact: "0930635343; office@savechild.com.ua"
+    eligibility: "children affected by violence/trafficking"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  - id: divchata
+    name: "'Girls' (Divchata) — psych, legal, humanitarian + shelter escort"
+    org: "PO 'Girls'"
+    categories: [housing, legal, counselling]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone, email]
+    contact: "0734603860; help@divchata.org"
+    eligibility: "women/girls affected by violence"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  - id: yurfem
+    name: "YurFem — legal help for women"
+    org: "PO YurFem"
+    categories: [legal]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone]
+    contact: "0681455590"
+    eligibility: "women"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  - id: crimea-sos
+    name: "Crimea SOS — legal"
+    org: "PO Crimea SOS"
+    categories: [legal]
+    coverage: national
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone, messengers]
+    contact: "096 224 01 23; +38 063 077 16 19; +38 095 277 53 55 (Signal/Telegram/WhatsApp/Viber)"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+  # --------------------------------------------------------------------------
+  # STATE SYSTEMS
+  # --------------------------------------------------------------------------
+  - id: free-legal-aid-system
+    name: "Free Legal Aid system (state) — survivor status & representation"
+    org: "State Free Legal Aid system"
+    categories: [legal]
+    coverage: national
+    regions: "23 regional centres"
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, in_person, online]
+    contact: "0 800 213 103; legalaid.gov.ua; bureau finder"
+    eligibility: "per Law 'On Free Legal Aid' (Art. 14)"
+    verification: page
+    source: "legalaid.gov.ua (2026-12-20)"
+    notes: "Obtaining/appealing survivor status, compensation, employment & social rights, court representation. Kharkiv centre numbers marked 'temporarily not working' in 2023 list — recheck."
+
+  - id: unfpa-survivor-relief-centres
+    name: "UNFPA Survivor Relief Centres — social + psych + legal, one place"
+    org: "UNFPA + Deputy PM's office + Gender Policy Commissioner"
+    categories: [counselling, legal, housing]
+    coverage: city
+    cities: "Zaporizhzhia, Lviv, Dnipro, Kyiv, Borodianka, Chernivtsi, Mukachevo, Kropyvnytskyi, Odesa, Poltava, Kharkiv, Sumy (page says 13, names 12)"
+    mobile: "3 mobile centres (Kyiv, Chernihiv, Sumy, Kharkiv, Kherson regions)"
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [in_person]
+    eligibility: "open, free, confidential, unconditional (no proof of violence required)"
+    verification: page
+    source: "ukraine.unfpa.org/en/survivor-relief-centres (2026-12-20)"
+    notes: "Specialised conflict-related sexual violence support; child psychologists on staff."
+
+  - id: regional-social-support-network
+    name: "Regional social-support network — shelters, day centres, crisis rooms"
+    org: "regional centres of social services (various)"
+    categories: [housing, counselling]
+    coverage: regional
+    regions: "~20 oblasts (see La Strada map)"
+    languages: { delivery: [uk], materials: [uk] }
+    channels: [phone, in_person]
+    contact: "per-oblast phones in La Strada map"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+    notes: "Densest verified coverage for housing + local psych support. Includes mobile psychosocial brigades per city. Map dated 13.02.2023."
+
+  # --------------------------------------------------------------------------
+  # MEDICAL / REHABILITATION
+  # --------------------------------------------------------------------------
+  - id: iom-rehab-centre
+    name: "IOM Medical Rehabilitation Centre for Trafficking Survivors, Kyiv"
+    org: "IOM Ukraine"
+    categories: [counselling]
+    coverage: city
+    cities: [Kyiv]
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, in_person]
+    contact: "527 / 0800505501"
+    eligibility: "trafficking/exploitation/GBV survivors; free, confidential"
+    verification: page
+    source: "ukraine.iom.int (Wayback 2024-10-22); la-strada list"
+    notes: "Since 2002; only one of its kind in Ukraine. Comprehensive medical + psychological care; expanded post-2022 to GBV/war trauma."
+
+  - id: unfpa-mobile-srh-teams
+    name: "UNFPA mobile sexual & reproductive health teams"
+    org: "UNFPA + regional hospitals"
+    categories: [counselling]
+    coverage: city
+    cities: [Vinnytsia, Kryvyi Rih, Mykolaiv, Odesa]
+    languages: { delivery: [uk], materials: [uk, en] }
+    channels: [phone, in_person]
+    contact: "per-hospital phones (see source)"
+    eligibility: "open"
+    verification: page
+    source: "la-strada.org.ua services list (2026-12-20)"
+
+# ----------------------------------------------------------------------------
+# COALITION REGIONAL REFERRAL NETWORK (compact)
+# Counter-Trafficking NGO Coalition — 22 member orgs + 3 experts, since 2011.
+# Site EN/UA. Members give individualised support + accompaniment in state
+# institutions + rights protection. Source: coalition.org.ua (2026-12-20).
+# These are referral contacts by city; tag categories per member during curation.
+# ----------------------------------------------------------------------------
+coalition_network:
+  source: "coalition.org.ua (2026-12-20)"
+  members:
+    - { city: Kyiv,           org: "NGO Libera",                                    phone: "+380 (98) 771 51 51" }
+    - { city: Vinnytsya,      org: "NGO Source of Hope of Ukraine",                 phone: "+380 (68) 425 00 70" }
+    - { city: Dnipro,         org: "NGO Promin Dnipro",                             phone: "+380 (96) 130 18 79" }
+    - { city: Zaporizhzhya,   org: "NGO Egida-Zaporizhzhia",                        phone: "+380 (97) 435 17 64" }
+    - { city: Ivano-Frankivsk,org: "CF Caritas Ivano-Frankivsk UGCC",               phone: "+380 (50) 949 11 13" }
+    - { city: Kramatorsk,     org: "NGO Alliance for Civil Rights",                 phone: "+380 (50) 979 58 16" }
+    - { city: Kropyvnytskiy,  org: "NGO Regional Women's Information Center",       phone: "+380 (522) 22 65 79" }
+    - { city: Kropyvnytskiy,  org: "NGO Eco Liga Center",                           phone: "+380 (50) 704 41 99" }
+    - { city: Lutsk,          org: "NGO Volyn Perspectives",                        phone: "+380 (50) 690 48 29" }
+    - { city: Lviv,           org: "NGO Center Women's Perspectives",               phone: "+380 (67) 674 07 70" }
+    - { city: Mykolaiv,       org: "CF Mykolaiv Local Charitable Fund Lyubystok",   phone: "+380 (66) 711 30 50" }
+    - { city: Odesa,          org: "NGO Public Movement Faith, Hope, Love",         phone: "+380 (4877) 7 25 17" }
+    - { city: Ozerne,         org: "NGO Women's Information and Consulting Center", phone: "+380 (96) 456 55 56" }
+    - { city: Poltava,        org: "CF Light of Hope",                              phone: "+380 (50) 060 60 81" }
+    - { city: Rivne,          org: "NGO Center for Support of Civic Initiatives Chaika", phone: "+380 (96) 126 52 58" }
+    - { city: Ternopil,       org: "NGO TMZhK Revival of the Nation",               phone: "+380 (352) 52 39 52" }
+    - { city: Uzhgorod,       org: "Transcarpathian Women's NGO Vesta",             phone: "+380 (50) 693 95 13" }
+    - { city: Kharkiv,        org: "NGO Clean Slate",                               phone: "+380 (96) 663 56 81" }
+    - { city: Kharkiv,        org: "NGO Way to Life",                               phone: "+380 (50) 576 90 81" }
+    - { city: Kherson,        org: "NGO Kherson Regional Center Successful Woman",  phone: "+38 066 676 33 43" }
+    - { city: Cherkasy,       org: "CF 100% Life Cherkasy",                         phone: "+380 (93) 081 43 12" }
+    - { city: Chernivtsi,     org: "NGO Center for Social and Human Rights Initiatives", phone: "+380 (50) 587 94 53" }
+    - { city: Chernihiv,      org: "NGO Chernihiv Public Committee for Protection of Human Rights", phone: "+380 (63) 049 72 56" }
