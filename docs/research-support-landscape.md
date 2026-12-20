@@ -29,8 +29,7 @@ International NGO, 12 years in Ukraine. Strong on housing + legal.
 - **Restore:** aftercare, **Freedom Centers** (drop-in day centres), **A21 Home** (emergency shelter), independent long-term housing, relocation/repatriation.
 
 ### NGO Coalition Against Human Trafficking & GBV — coalition.org.ua
-Umbrella of 14 orgs since 2011. Prevention, survivor assistance, policy change.
-- Members provide individualised medical/psychological/social support, accompaniment in state institutions, rights protection. Regional coverage.
+Umbrella of orgs since 2011. Prevention, survivor assistance, policy change. **UPDATED 2026-12-20: 22 member organisations + 3 experts (earlier "14" figure was stale).** Members provide individualised medical/psychological/social support, accompaniment in state institutions, rights protection. Regional coverage — full member map with contacts verified in `docs/seed-services.md` §5.
 
 ### Caritas Ukraine — programs.caritas.ua
 "Safe Migration and Counter Trafficking" programme. Psychological/legal/social support, professional integration, help for returnees (from Romania/Moldova). Regional network.
