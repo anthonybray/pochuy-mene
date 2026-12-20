@@ -1,0 +1,11 @@
+.git
+.gitignore
+node_modules
+frontend/dist
+__pycache__
+*.pyc
+.venv
+venv
+*.log
+docs/*.md
+README.md

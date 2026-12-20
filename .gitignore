@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output (rebuilt inside Docker)
+frontend/dist/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# research page-extract artifacts (not part of the app)
+raw/
+raw2/
+raw3/
+
+# misc
+*.log
+.DS_Store
